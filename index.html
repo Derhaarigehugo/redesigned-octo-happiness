@@ -25,7 +25,6 @@ nav button:hover{background:#e6f0e7}.nav-icon{font-size:1.4rem;line-height:1.3}.
 }
 
 /* Alltagskompass shell: permanent left module rail and independent food navigation */
-#appMain section[hidden],#appMain nav[hidden]{display:none!important}
 #moduleRail{position:fixed;top:0;left:0;bottom:0;width:152px;background:#193d2c;z-index:60;display:flex;flex-direction:column;gap:8px;padding:22px 9px}
 #moduleRail button{border:0;background:transparent;color:#e2efe5;display:flex;flex-direction:column;gap:5px;align-items:center;min-height:85px;justify-content:center;font-size:.82rem}
 #moduleRail button span{font-size:1.7rem}#moduleRail button.active{background:#356c4e;color:white}#moduleRail button b{font-size:.82rem}
@@ -51,56 +50,8 @@ const aliases={'rote paprika':'paprika','paprikaschote':'paprika','rote paprikas
 const norm=s=>String(s||'').toLocaleLowerCase('de').trim().replace(/\s+/g,' ');const canon=s=>aliases[norm(s)]||norm(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function cat(name){return categoryForIngredient(name)};function ingr(name,qty,unit){return {name,qty:Number(qty)||0,unit:unit||'Stück',category:cat(name)}}
 function initial(){return {recipes:starters.map((r,i)=>({id:'demo'+i,name:r.name,portions:r.portions,steps:r.steps,ingredients:r.ingredients.map(x=>ingr(...x))})),planned:[],pantry:['Salz','Pfeffer','Öl'],checked:{},manual:[],filters:{},pantryEnabled:true}};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));if(cloudReady)cloudQueueSave();return true}catch(e){alert('Speichern fehlgeschlagen: '+e.message);return false}}let currentModule="food";
-const foodTabs=['suche','plan','liste','rezepte','vorrat'];
-function switchModule(module){
- if(!['food','tasks'].includes(module))return;
- currentModule=module;
- render();
- window.scrollTo(0,0);
-}
-function render(){
- const food=currentModule==='food';
- document.querySelectorAll('#moduleRail .module').forEach(b=>{
-  const active=b.dataset.module===currentModule;
-  b.classList.toggle('active',active);
-  b.setAttribute('aria-pressed',String(active));
- });
- const nav=document.querySelector('#appMain nav');
- nav.hidden=!food;
- nav.style.display=food?'':'none';
- const tasks=document.getElementById('tasks');
- tasks.hidden=food;
- tasks.style.display=food?'none':'block';
- tasks.classList.toggle('hidden',food);
- for(const t of foodTabs){
-  const el=document.getElementById(t);
-  if(!el)continue;
-  const visible=food&&t===tab;
-  el.hidden=!visible;
-  el.style.display=visible?'block':'none';
-  el.classList.toggle('hidden',!visible);
- }
- document.querySelectorAll('#appMain nav button[data-tab]').forEach(b=>{
-  const active=food&&b.dataset.tab===tab;
-  b.classList.toggle('active',active);
-  if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
- });
- const badge=document.getElementById('navCount');
- if(badge){let n=state.planned.length;badge.hidden=n===0;badge.textContent=n>99?'99+':n;}
- if(!food){renderTasks();return;}
- const screens={suche:renderSearch,plan:renderWeek,liste:renderList,rezepte:renderRecipes,vorrat:renderPantry};
- screens[tab]?.();
-}
-function go(t){
- if(!foodTabs.includes(t))return;
- if(tab==='rezepte'&&t!=='rezepte')editId=null;
- tab=t;
- currentModule='food';
- render();
- window.scrollTo(0,0);
-}
-document.querySelectorAll('#appMain nav button[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));if(cloudReady)cloudQueueSave();return true}catch(e){alert('Speichern fehlgeschlagen: '+e.message);return false}}let currentModule="food";function switchModule(m){currentModule=m;render();scrollTo(0,0)}
+function render(){document.querySelectorAll("#moduleRail .module").forEach(b=>b.classList.toggle("active",b.dataset.module===currentModule));document.querySelector("#appMain nav").classList.toggle("hidden",currentModule!=="food");document.getElementById("tasks").classList.toggle("hidden",currentModule!=="tasks");if(currentModule==="tasks"){for(let t of ["suche","plan","liste","rezepte","vorrat"])document.getElementById(t).classList.add("hidden");renderTasks();return}for(let t of ['suche','liste','rezepte','vorrat'])document.getElementById(t).classList.toggle('hidden',t!==tab);document.querySelectorAll('nav button').forEach(b=>{let on=b.dataset.tab===tab;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});let badge=document.getElementById('navCount');if(badge){let n=state.planned.length;badge.hidden=n===0;badge.textContent=n>99?'99+':n;}({suche:renderSearch,liste:renderList,rezepte:renderRecipes,vorrat:renderPantry})[tab]()}function go(t){if(tab==='rezepte'&&t!=='rezepte')editId=null;tab=t;render();scrollTo(0,0)}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
 const cuisines=['Egal','Deutsch','Italienisch','Asiatisch','Mediterran','Mexikanisch','Amerikanisch','Indisch','Türkisch','International'];
 const bases=['Nudeln','Brot','Kartoffeln','Reis'];const meats=['Geflügel','Rind','Schwein','Fisch'];const vegetables=['Paprika','Zwiebel','Tomaten','Karotte','Brokkoli','Champignons','Zucchini','Spinat','Erbsen','Aubergine','Lauch','Blumenkohl','Gurke','Mais','Bohnen','Kürbis','Süßkartoffeln','Knoblauch','Salat','Rucola'];
 function choices(){let seen=new Set([...bases,...meats,...vegetables].map(canon));for(let r of state.recipes)for(let x of r.ingredients)seen.add(canon(x.name));return [...new Set([...bases,...meats,...vegetables,...seen])].sort((a,b)=>a.localeCompare(b,'de'))}
