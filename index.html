@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alltagskompass 0.10.0</title><style>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Essenskompass 0.8.1</title><style>
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#253128;background:#f5f6f1}*{box-sizing:border-box}body{margin:0}header{background:#254b37;color:white;padding:20px max(20px,calc((100vw - 1050px)/2))}header h1{margin:0;font-size:1.7rem}header p{margin:4px 0 0;color:#dce9df}main{max-width:1050px;margin:auto;padding:20px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #c6d2c6;background:white;border-radius:10px;padding:10px 14px;color:#254b37}button:hover{background:#e6f0e7}.primary{background:#254b37;color:white;border-color:#254b37}.primary:hover{background:#356c4e}.danger{color:#9d2e2e}.active{background:#254b37;color:white}.panel{background:white;border:1px solid #e0e6dd;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 3px 14px #233b2a09}h2,h3{margin:0 0 12px}h3{font-size:1.1rem}.muted{color:#66736b}.small{font-size:.88rem}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.filter{border:1px solid #dbe3d9;border-radius:12px;padding:10px}.filter strong{display:block;margin-bottom:7px}.tri{display:flex;gap:3px}.tri button{flex:1;font-size:.8rem;padding:7px 3px}.tri .must{background:#d5eddb;border-color:#43855b}.tri .no{background:#fbe0de;border-color:#c66761}.tri .may{background:#fff1c8;border-color:#cba442}label{display:block;margin:9px 0 5px;font-weight:600}input[type=text],input[type=number],select,textarea{width:100%;padding:10px;border:1px solid #c9d5ca;border-radius:9px;background:white}textarea{min-height:110px}.recipe{border:1px solid #dde5da;border-radius:12px;padding:15px}.badge{background:#e5f1e6;color:#215a38;padding:5px 9px;border-radius:20px;font-weight:700}.hidden{display:none!important}.category{margin:16px 0}.item{padding:10px;border-bottom:1px solid #edf0ea;display:flex;align-items:center;gap:12px}.item.done{text-decoration:line-through;color:#89948c}.item input{width:20px;height:20px}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#eef2eb;margin:3px;font-size:.85rem}.counter{display:flex;align-items:center;gap:14px}.counter strong{min-width:24px;text-align:center}.notice{background:#e7f3e8;border-radius:10px;padding:12px;margin:12px 0}.warning{background:#fff2d8;border-radius:10px;padding:12px;margin:12px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ingredient-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;margin-bottom:7px}.ingredient-row button{padding:7px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:650px){main{padding:12px}.panel{padding:14px}.two{grid-template-columns:1fr}.ingredient-row{grid-template-columns:1.5fr .8fr .9fr auto}.ingredient-row input,.ingredient-row select{padding:7px;font-size:.86rem}}
 
 /* Mobile-first guided selection */
@@ -32,70 +32,12 @@ header{padding-left:max(175px,calc((100vw - 1050px)/2))}#appMain{margin-left:max
 .task-kanban{display:grid;grid-template-columns:repeat(3,minmax(220px,1fr));gap:12px;align-items:start}.task-column{background:#e8eee8;border-radius:14px;padding:12px;min-height:180px}.task-card{background:white;border:1px solid #dbe4dc;border-radius:12px;padding:13px;margin:10px 0;overflow-wrap:anywhere}.task-card .actions select{width:auto;max-width:100%}.task-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.task-check{display:flex;align-items:center;gap:7px;font-weight:400}.task-check input{width:18px;height:18px}.task-high{background:#fce2df;color:#a12f27}
 @media(max-width:900px){#moduleRail{width:66px;padding:12px 4px}#moduleRail button{min-height:76px}#moduleRail button b{font-size:.60rem}header{padding-left:80px}#appMain{margin-left:66px;padding:10px;max-width:none}#cloudBar{margin-left:70px}.task-kanban{grid-template-columns:1fr}}
 @media(max-width:760px){nav{left:66px;width:calc(100% - 66px);right:0}#appMain{padding:8px}body:has(#tasks:not(.hidden)){padding-bottom:10px}.task-fields{grid-template-columns:1fr 1fr}.task-board-filter{overflow-x:auto;flex-wrap:nowrap}.task-board-filter button{white-space:nowrap}}
-#foodModule[hidden],#tasksModule[hidden]{display:none!important}
-
-.task-card-head{display:flex;align-items:center;gap:6px}.task-grip{touch-action:none;cursor:grab;font-size:1.35rem;padding:5px 10px;background:#eef3ee;border:0}.task-title{flex:1;display:flex;justify-content:space-between;align-items:center;text-align:left;border:0;background:transparent;color:#253128;padding:8px 2px;gap:8px;min-width:0}.task-title strong{overflow-wrap:anywhere}.task-card .row{gap:4px}.task-card .pill{margin:2px}.task-details{border-top:1px solid #e4e9e3;margin-top:10px;padding-top:8px}.task-dragging{opacity:.55;border:2px dashed #34855d}.task-column{min-height:240px}.task-card .task-grip{cursor:grab}
-
-/* 0.9.5: stable mobile layout with dedicated bottom navigation zone */
-#railToggle{display:none!important}
-#railBackdrop[hidden]{display:none!important}
-@media(max-width:760px){
- :root{--bottom-nav-height:calc(82px + env(safe-area-inset-bottom,0px));--rail-compact:54px}
- html{scroll-padding-bottom:calc(var(--bottom-nav-height) + 20px);overflow-x:hidden}
- body{padding-bottom:calc(var(--bottom-nav-height) + 18px)!important;overflow-x:hidden}
- body:has(#tasksModule:not([hidden])){padding-bottom:22px!important}
- #appMain{margin-left:var(--rail-compact)!important;padding:10px 10px 0!important;width:calc(100% - var(--rail-compact));box-sizing:border-box;min-width:0}
- #appMain .panel,#appMain section{min-width:0;max-width:100%}
- header{padding-left:calc(var(--rail-compact) + 12px)!important;padding-right:10px}
- #cloudBar{margin-left:calc(var(--rail-compact) + 8px)!important;margin-right:8px!important}
- #moduleRail{width:var(--rail-compact)!important;box-sizing:border-box;top:0;bottom:0;left:0;padding:9px 3px!important;gap:6px;transition:width .18s ease;z-index:110;overflow-x:hidden}
- #moduleRail #railToggle{display:flex!important;min-height:56px;flex-shrink:0;background:#2a5b41;color:white;border-radius:10px;gap:2px}
- #moduleRail #railToggle span{font-size:1.4rem}
- #moduleRail #railToggle b{font-size:.62rem}
- #moduleRail .module{min-height:72px;padding:6px 2px}
- #moduleRail .module b{font-size:0;opacity:0;height:0;overflow:hidden}
- #moduleRail .module span{font-size:1.55rem}
- #moduleRail.rail-open{width:min(250px,82vw)!important;padding:12px 10px!important;box-shadow:10px 0 25px #071e1770}
- #moduleRail.rail-open .module{flex-direction:row;justify-content:flex-start;padding:10px 14px;gap:12px;min-height:58px}
- #moduleRail.rail-open .module b{font-size:.94rem;opacity:1;height:auto}
- #moduleRail.rail-open #railToggle{flex-direction:row;justify-content:flex-start;padding:10px 14px;gap:12px}
- #moduleRail.rail-open #railToggle b{font-size:.9rem}
- #railBackdrop:not([hidden]){display:block;position:fixed;inset:0;background:#10291d88;z-index:105}
- #foodModule nav{position:fixed!important;bottom:0!important;top:auto!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;height:var(--bottom-nav-height);box-sizing:border-box;margin:0!important;padding:7px 6px calc(8px + env(safe-area-inset-bottom,0px))!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:4px;background:#fff!important;border-top:2px solid #a9c5b2;box-shadow:0 -5px 16px #142e2033;z-index:90}
- #foodModule nav button{min-height:56px;height:100%;padding:6px 2px;box-sizing:border-box}
- #foodModule nav .nav-label{font-size:.72rem}
- #foodModule nav .nav-icon{font-size:1.45rem}
- #foodModule nav[hidden],#foodModule[hidden] nav{display:none!important}
- #tasksModule .task-kanban{grid-template-columns:1fr}
- #tasksModule .task-card{min-width:0}
-}
-
-/* 0.9.5: mobile off-canvas icon-only module switcher */
-@media(max-width:760px){
- :root{--rail-compact:0px}
- #appMain{margin-left:0!important;width:100%!important;padding:10px 12px 0!important}
- header{padding-left:15px!important}
- #cloudBar{margin-left:12px!important;margin-right:12px!important}
- #moduleRail,#moduleRail.rail-open{width:68px!important;left:0;top:0;bottom:var(--bottom-nav-height);padding:12px 4px!important;transform:translateX(-100%);transition:transform .22s ease;box-shadow:none;z-index:110}
- #moduleRail.rail-open{transform:translateX(0);box-shadow:7px 0 20px #09261945}
- #moduleRail .module,#moduleRail.rail-open .module{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px 2px;gap:3px;min-height:62px}
- #moduleRail .module b,#moduleRail.rail-open .module b{display:none!important}
- #moduleRail #railToggle,#moduleRail.rail-open #railToggle{display:flex!important;flex-direction:column;justify-content:center;align-items:center;min-height:50px;padding:4px!important}
- #moduleRail #railToggle b,#moduleRail.rail-open #railToggle b{display:none!important}
- #railBackdrop:not([hidden]){z-index:95;bottom:var(--bottom-nav-height)}
- #foodModule nav{z-index:120!important}
- #edgeRailButton{display:flex!important;position:fixed;left:0;top:36%;height:54px;width:17px;padding:0;align-items:center;justify-content:center;background:#24583d;color:white;border:0;border-radius:0 9px 9px 0;z-index:94;box-shadow:1px 2px 7px #183c2b55;touch-action:pan-y}
- body:has(#tasksModule:not([hidden])) #edgeRailButton{top:36%}
-}
-#edgeRailButton{display:none}
-
-#calendarModule[hidden]{display:none!important}.cal-toolbar{justify-content:space-between;gap:12px;margin:16px 0}.cal-toolbar label{min-width:200px}.cal-toolbar select{width:100%}.cal-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal-month>strong{text-align:center;padding:8px}.cal-month-day{min-height:110px;border:1px solid #dbe5dc;border-radius:8px;padding:6px;text-align:left;display:flex;flex-direction:column;gap:4px;overflow:hidden;min-width:0;background:white}.cal-month-day.outside{opacity:.45}.cal-dot{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 4px;border-radius:5px;background:#e4f0e7;font-size:.69rem}.cal-task{background:#fbe6c6}.cal-meal{background:#dff1e1}.cal-birthday{background:#f4ddf5}.cal-holiday{background:#f8d6d6}.cal-school{background:#e3e5fa}.cal-event{background:#d8eafa}.cal-agenda{display:grid;gap:10px}.cal-week{grid-template-columns:repeat(7,minmax(0,1fr))}.cal-agenda-day{border:1px solid #dce5dc;border-radius:12px;padding:12px;min-width:0}.cal-agenda-day h3{font-size:.92rem}.cal-item{padding:8px;margin:6px 0;border-radius:8px;overflow-wrap:anywhere;font-size:.86rem}.cal-year{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cal-year-month{display:flex;flex-direction:column;min-height:90px;justify-content:center;gap:8px;background:white}.cal-year-month span{font-size:.85rem;color:#63766a}@media(max-width:900px){.cal-week{grid-template-columns:1fr}.cal-month-day{min-height:68px;padding:3px}.cal-month-day .cal-dot{font-size:.56rem}.cal-year{grid-template-columns:repeat(2,minmax(0,1fr))}.cal-toolbar label{min-width:130px}}@media(max-width:520px){.cal-toolbar{flex-direction:column;align-items:stretch}.cal-toolbar>.row{justify-content:space-between}.cal-month-day{min-height:58px}.cal-month-day .cal-dot{font-size:0;height:7px;min-height:7px;padding:0}.cal-month-day .cal-dot::before{content:'•';font-size:12px}.cal-month-day small{font-size:.5rem}}
-</style></head><body><header><h1>🧭 Alltagskompass</h1><p>Dein Alltag an einem Ort. · Version 0.10.0</p></header><div id="cloudBar"><span id="cloudStatus">☁️ Verbindung wird vorbereitet …</span><button onclick="cloudSignOut()">Abmelden</button></div><div id="cloudGate"><div class="panel"><h2>☁️ Alltagskompass 0.10.0</h2><p class="muted" id="gateIntro">Melde dich mit deinem Supabase-Benutzer an, um PC und Handy zu synchronisieren.</p><div id="loginForm"><label>E-Mail<input id="loginEmail" type="email" autocomplete="email" placeholder="deine@email.de"></label><label>Passwort<input id="loginPassword" type="password" autocomplete="current-password"></label><button class="primary" onclick="cloudLogin()">Anmelden</button><button onclick="showSignup(true)">Noch kein Konto? Registrieren</button></div><div id="signupForm" class="hidden"><label>E-Mail<input id="signupEmail" type="email" autocomplete="email"></label><label>Passwort (mindestens 8 Zeichen)<input id="signupPassword" type="password" autocomplete="new-password"></label><label>Passwort wiederholen<input id="signupRepeat" type="password" autocomplete="new-password"></label><button class="primary" onclick="cloudSignup()">Konto erstellen</button><button onclick="showSignup(false)">Zurück zur Anmeldung</button></div><div id="migrationForm" class="hidden"><div class="cloudAlert">In der Cloud sind noch keine Daten. Du kannst die Rezepte dieses Browsers einmalig hochladen oder mit leerer Cloud starten. Sichere vorher deine Daten als JSON.</div><button onclick="exportData()">💾 Lokale Daten sichern</button><button class="primary" onclick="cloudFirstImport()">Lokale Rezepte und Liste in Cloud übernehmen</button><button onclick="cloudStartEmpty()">Mit leerer Cloud beginnen</button></div><p id="gateMessage" class="small muted"></p></div></div><button id="edgeRailButton" type="button" aria-label="Modulmenü öffnen" onclick="toggleRail(true)">›</button><aside id="moduleRail" aria-label="Bereiche"><button id="railToggle" type="button" aria-label="Seitenmenü öffnen" aria-expanded="false" onclick="toggleRail()"><span aria-hidden="true">☰</span><b>Menü</b></button><button class="module active" data-module="food" onclick="switchModule('food')"><span>🍳</span><b>Essenskompass</b></button><button class="module" data-module="calendar" onclick="switchModule('calendar')"><span>📅</span><b>Kalender</b></button><button class="module" data-module="tasks" onclick="switchModule('tasks')"><span>✅</span><b>Aufgaben</b></button></aside><div id="railBackdrop" hidden onclick="toggleRail(false)"></div><main id="appMain"><div id="foodModule"><nav aria-label="Hauptnavigation">
+</style></head><body><header><h1>🧭 Alltagskompass</h1><p>Dein Alltag an einem Ort. · Version 0.8.1</p></header><div id="cloudBar"><span id="cloudStatus">☁️ Verbindung wird vorbereitet …</span><button onclick="cloudSignOut()">Abmelden</button></div><div id="cloudGate"><div class="panel"><h2>☁️ Essenskompass 0.8.1</h2><p class="muted" id="gateIntro">Melde dich mit deinem Supabase-Benutzer an, um PC und Handy zu synchronisieren.</p><div id="loginForm"><label>E-Mail<input id="loginEmail" type="email" autocomplete="email" placeholder="deine@email.de"></label><label>Passwort<input id="loginPassword" type="password" autocomplete="current-password"></label><button class="primary" onclick="cloudLogin()">Anmelden</button><button onclick="showSignup(true)">Noch kein Konto? Registrieren</button></div><div id="signupForm" class="hidden"><label>E-Mail<input id="signupEmail" type="email" autocomplete="email"></label><label>Passwort (mindestens 8 Zeichen)<input id="signupPassword" type="password" autocomplete="new-password"></label><label>Passwort wiederholen<input id="signupRepeat" type="password" autocomplete="new-password"></label><button class="primary" onclick="cloudSignup()">Konto erstellen</button><button onclick="showSignup(false)">Zurück zur Anmeldung</button></div><div id="migrationForm" class="hidden"><div class="cloudAlert">In der Cloud sind noch keine Daten. Du kannst die Rezepte dieses Browsers einmalig hochladen oder mit leerer Cloud starten. Sichere vorher deine Daten als JSON.</div><button onclick="exportData()">💾 Lokale Daten sichern</button><button class="primary" onclick="cloudFirstImport()">Lokale Rezepte und Liste in Cloud übernehmen</button><button onclick="cloudStartEmpty()">Mit leerer Cloud beginnen</button></div><p id="gateMessage" class="small muted"></p></div></div><aside id="moduleRail" aria-label="Bereiche"><button class="module active" data-module="food" onclick="switchModule('food')"><span>🍳</span><b>Essenskompass</b></button><button class="module" data-module="tasks" onclick="switchModule('tasks')"><span>✅</span><b>Aufgaben</b></button></aside><main id="appMain"><nav aria-label="Hauptnavigation">
 <button type="button" data-tab="suche" class="active" aria-label="Gerichte suchen"><span class="nav-icon" aria-hidden="true">🍳</span><span class="nav-label">Entdecken</span></button>
 <button type="button" data-tab="liste" aria-label="Einkaufsliste"><span class="nav-icon" aria-hidden="true">🛒</span><span class="nav-label">Einkauf</span><span class="nav-count" id="navCount" hidden></span></button>
 <button type="button" data-tab="rezepte" aria-label="Rezeptbuch"><span class="nav-icon" aria-hidden="true">📖</span><span class="nav-label">Rezepte</span></button>
 <button type="button" data-tab="vorrat" aria-label="Standardvorrat und Einstellungen"><span class="nav-icon" aria-hidden="true">⚙️</span><span class="nav-label">Mehr</span></button>
-</nav><section id="suche"></section><section id="liste" class="hidden"></section><section id="rezepte" class="hidden"></section><section id="vorrat" class="hidden"></section></div><section id="calendarModule" class="hidden"><div id="calendar"></div></section><section id="tasksModule" class="hidden"><div id="tasks"></div></section></main>
+</nav><section id="tasks" class="hidden"></section><section id="suche"></section><section id="liste" class="hidden"></section><section id="rezepte" class="hidden"></section><section id="vorrat" class="hidden"></section></main>
 <script>
 'use strict';
 const KEY='essenskompass_v1'; // existing local storage retained for safe migration
@@ -108,54 +50,8 @@ const aliases={'rote paprika':'paprika','paprikaschote':'paprika','rote paprikas
 const norm=s=>String(s||'').toLocaleLowerCase('de').trim().replace(/\s+/g,' ');const canon=s=>aliases[norm(s)]||norm(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function cat(name){return categoryForIngredient(name)};function ingr(name,qty,unit){return {name,qty:Number(qty)||0,unit:unit||'Stück',category:cat(name)}}
 function initial(){return {recipes:starters.map((r,i)=>({id:'demo'+i,name:r.name,portions:r.portions,steps:r.steps,ingredients:r.ingredients.map(x=>ingr(...x))})),planned:[],pantry:['Salz','Pfeffer','Öl'],checked:{},manual:[],filters:{},pantryEnabled:true}};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));if(cloudReady)cloudQueueSave();return true}catch(e){alert('Speichern fehlgeschlagen: '+e.message);return false}}let currentModule='food';
-let railTouchStart=null;document.addEventListener('touchstart',e=>{if(window.innerWidth>760||!e.touches.length)return;railTouchStart={x:e.touches[0].clientX,y:e.touches[0].clientY}}, {passive:true});document.addEventListener('touchend',e=>{if(window.innerWidth>760||!railTouchStart||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-railTouchStart.x,dy=e.changedTouches[0].clientY-railTouchStart.y;const wasLeft=railTouchStart.x<26;railTouchStart=null;if(Math.abs(dy)>Math.abs(dx)||Math.abs(dx)<55)return;if(dx>0&&wasLeft)toggleRail(true);else if(dx<0&&document.getElementById('moduleRail').classList.contains('rail-open'))toggleRail(false)},{passive:true});
-function toggleRail(force){const rail=document.getElementById('moduleRail');const open=typeof force==='boolean'?force:!rail.classList.contains('rail-open');rail.classList.toggle('rail-open',open);document.getElementById('railToggle').setAttribute('aria-expanded',String(open));document.getElementById('railToggle').setAttribute('aria-label',open?'Seitenmenü schließen':'Seitenmenü öffnen');document.getElementById('railBackdrop').hidden=!open;}
-
-const foodTabIds=['suche','liste','rezepte','vorrat'];
-function switchModule(next){
- if(!['food','tasks','calendar'].includes(next))return;
- currentModule=next;
- toggleRail(false);
- render();
- window.scrollTo(0,0);
-}
-function render(){
- const isFood=currentModule==='food';
- const food=document.getElementById('foodModule');
- const tasks=document.getElementById('tasksModule');const calendarModule=document.getElementById('calendarModule');
- food.hidden=!isFood;tasks.hidden=currentModule!=='tasks';calendarModule.hidden=currentModule!=='calendar';
- food.classList.toggle('hidden',!isFood);
- tasks.classList.toggle('hidden',currentModule!=='tasks');calendarModule.classList.toggle('hidden',currentModule!=='calendar');
- document.querySelectorAll('#moduleRail .module').forEach(b=>{
-   const active=b.dataset.module===currentModule;
-   b.classList.toggle('active',active);
-   b.setAttribute('aria-pressed',String(active));
- });
- if(!isFood){if(currentModule==='tasks')renderTasks();else renderCalendar();return;}
- for(const id of foodTabIds){
-   const el=document.getElementById(id);
-   const active=id===tab;
-   el.hidden=!active;
-   el.classList.toggle('hidden',!active);
- }
- document.querySelectorAll('#foodModule nav button[data-tab]').forEach(b=>{
-   const active=b.dataset.tab===tab;
-   b.classList.toggle('active',active);
-   if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
- });
- const badge=document.getElementById('navCount');
- if(badge){const n=state.planned.length;badge.hidden=n===0;badge.textContent=n>99?'99+':n;}
- ({suche:renderSearch,liste:renderList,rezepte:renderRecipes,vorrat:renderPantry})[tab]();
-}
-function go(next){
- if(!foodTabIds.includes(next))return;
- if(tab==='rezepte'&&next!=='rezepte')editId=null;
- tab=next;
- currentModule='food';
- render();window.scrollTo(0,0);
-}
-document.querySelectorAll('#foodModule nav button[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));if(cloudReady)cloudQueueSave();return true}catch(e){alert('Speichern fehlgeschlagen: '+e.message);return false}}let currentModule="food";function switchModule(m){currentModule=m;render();scrollTo(0,0)}
+function render(){document.querySelectorAll("#moduleRail .module").forEach(b=>b.classList.toggle("active",b.dataset.module===currentModule));document.querySelector("#appMain nav").classList.toggle("hidden",currentModule!=="food");document.getElementById("tasks").classList.toggle("hidden",currentModule!=="tasks");if(currentModule==="tasks"){for(let t of ["suche","plan","liste","rezepte","vorrat"])document.getElementById(t).classList.add("hidden");renderTasks();return}for(let t of ['suche','liste','rezepte','vorrat'])document.getElementById(t).classList.toggle('hidden',t!==tab);document.querySelectorAll('nav button').forEach(b=>{let on=b.dataset.tab===tab;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});let badge=document.getElementById('navCount');if(badge){let n=state.planned.length;badge.hidden=n===0;badge.textContent=n>99?'99+':n;}({suche:renderSearch,liste:renderList,rezepte:renderRecipes,vorrat:renderPantry})[tab]()}function go(t){if(tab==='rezepte'&&t!=='rezepte')editId=null;tab=t;render();scrollTo(0,0)}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
 const cuisines=['Egal','Deutsch','Italienisch','Asiatisch','Mediterran','Mexikanisch','Amerikanisch','Indisch','Türkisch','International'];
 const bases=['Nudeln','Brot','Kartoffeln','Reis'];const meats=['Geflügel','Rind','Schwein','Fisch'];const vegetables=['Paprika','Zwiebel','Tomaten','Karotte','Brokkoli','Champignons','Zucchini','Spinat','Erbsen','Aubergine','Lauch','Blumenkohl','Gurke','Mais','Bohnen','Kürbis','Süßkartoffeln','Knoblauch','Salat','Rucola'];
 function choices(){let seen=new Set([...bases,...meats,...vegetables].map(canon));for(let r of state.recipes)for(let x of r.ingredients)seen.add(canon(x.name));return [...new Set([...bases,...meats,...vegetables,...seen])].sort((a,b)=>a.localeCompare(b,'de'))}
@@ -264,16 +160,13 @@ async function cloudSignup(){
 }
 async function cloudLogin(){let email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;document.getElementById('gateMessage').textContent='Anmeldung läuft …';try{let {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;await cloudConnect(data.user)}catch(e){gate('Anmeldung fehlgeschlagen: '+e.message)}}
 async function cloudSignOut(){if(cloudBusy||cloudPending)return alert('Bitte warten, bis die Änderungen synchronisiert wurden.');cloudReady=false;if(cloudChannel){await sb.removeChannel(cloudChannel);cloudChannel=null}await sb.auth.signOut();cloudUser=null;cloudBase=null;gate('Abgemeldet.','login');cloudStatus('Abgemeldet')}
-const cloudTables=['recipes','planned_meals','daily_tasks','calendar_events','calendar_birthdays','shopping_items','shopping_checks','user_settings'];
+const cloudTables=['recipes','planned_meals','shopping_items','shopping_checks','user_settings'];
 function localRows(st){let uid=cloudUser.id;return {
  recipes:st.recipes.map(r=>({user_id:uid,id:r.id,name:r.name,cuisine:r.cuisine||'International',meal_type:r.mealType||'Mahlzeit',portions:r.portions,ingredients:r.ingredients,steps:r.steps||''})),
  planned_meals:st.planned.map(p=>({user_id:uid,id:p.id,recipe_id:p.recipeId,portions:p.portions})),
- daily_tasks:(st.tasks||[]).map(t=>({user_id:uid,id:t.id,title:t.title,description:t.description||'',board:t.board||'Privat',status:t.status||'todo',priority:t.priority||'normal',due_date:t.dueDate||null,checklist:t.checklist||[],sort_order:t.sortOrder??0})),
- calendar_events:(st.calendarEvents||[]).map(e=>({user_id:uid,id:e.id,title:e.title,start_at:e.startAt,end_at:e.endAt,description:e.description||'',all_day:!!e.allDay})),
- calendar_birthdays:(st.birthdays||[]).map(e=>({user_id:uid,id:e.id,name:e.name,birth_date:e.birthDate})),
  shopping_items:st.manual.map(m=>({user_id:uid,id:m.id,name:m.name,qty:m.qty,unit:m.unit})),
  shopping_checks:Object.entries(st.checked).filter(([k,v])=>v).map(([k])=>({user_id:uid,item_key:k,checked:true})),
- user_settings:[{user_id:uid,pantry:st.pantry,pantry_enabled:st.pantryEnabled,calendar_state:st.calendarState||'NW'}]
+ user_settings:[{user_id:uid,pantry:st.pantry,pantry_enabled:st.pantryEnabled}]
 }}
 function rowId(t,r){return t==='user_settings'?r.user_id:t==='shopping_checks'?r.item_key:r.id}
 function rowEqual(a,b){let clean=x=>Object.fromEntries(Object.entries(x).filter(([k])=>k!=='updated_at').sort(([a],[b])=>a.localeCompare(b)));return JSON.stringify(clean(a))===JSON.stringify(clean(b))}
@@ -281,12 +174,9 @@ async function fetchCloud(){let result={};for(let t of cloudTables){let {data,er
 function cloudToLocal(rows){let old=state;return {...old,
  recipes:rows.recipes.map(r=>({id:r.id,name:r.name,cuisine:r.cuisine,mealType:r.meal_type||'Mahlzeit',portions:r.portions,ingredients:r.ingredients,steps:r.steps})),
  planned:rows.planned_meals.map(r=>({id:r.id,recipeId:r.recipe_id,portions:r.portions})),
- tasks:(rows.daily_tasks||[]).map(t=>({id:t.id,title:t.title,description:t.description,board:t.board,status:t.status,priority:t.priority,dueDate:t.due_date,checklist:t.checklist||[],sortOrder:t.sort_order??0})),
- calendarEvents:(rows.calendar_events||[]).map(e=>({id:e.id,title:e.title,startAt:e.start_at,endAt:e.end_at,description:e.description,allDay:e.all_day})),
- birthdays:(rows.calendar_birthdays||[]).map(e=>({id:e.id,name:e.name,birthDate:e.birth_date})),
  manual:rows.shopping_items.map(r=>({id:r.id,name:r.name,qty:Number(r.qty),unit:r.unit})),
  checked:Object.fromEntries(rows.shopping_checks.filter(r=>r.checked).map(r=>[r.item_key,true])),
- pantry:rows.user_settings[0]?.pantry||[],pantryEnabled:rows.user_settings[0]?.pantry_enabled??true,calendarState:rows.user_settings[0]?.calendar_state||'NW'
+ pantry:rows.user_settings[0]?.pantry||[],pantryEnabled:rows.user_settings[0]?.pantry_enabled??true
 }}
 function applyCloud(rows){cloudBase=clone(rows);state=cloudToLocal(rows);localStorage.setItem(KEY,JSON.stringify(state));render()}
 async function cloudConnect(user){cloudUser=user;cloudReady=false;cloudStatus('☁️ Cloud wird geladen …');gate('Daten werden geladen …','wait');try{let rows=await fetchCloud();let empty=cloudTables.every(t=>rows[t].length===0);if(empty){cloudBase=clone(rows);gate('Wähle, wie du starten möchtest.','migrate');cloudStatus('☁️ Ersteinrichtung');return}applyCloud(rows);cloudReady=true;ungate();cloudSubscribe();cloudStatus('☁️ Synchronisiert')}catch(e){gate('Cloud konnte nicht geladen werden: '+e.message,'wait');cloudStatus('⚠️ Verbindungsfehler')}}
@@ -300,7 +190,7 @@ async function cloudFlush(){if(cloudBusy||!cloudReady)return;cloudBusy=true;whil
  if(changed.length){let {error}=await sb.from(t).upsert(changed,{onConflict:t==='shopping_checks'?'user_id,item_key':t==='user_settings'?'user_id':'user_id,id'});if(error)throw Error(t+': '+error.message)}
  }
  // Delete in dependency-safe order; do not delete rows unknown to our baseline.
- for(let t of ['planned_meals','daily_tasks','calendar_events','calendar_birthdays','shopping_items','shopping_checks','recipes']){let before=new Map((cloudBase[t]||[]).map(r=>[rowId(t,r),r])),after=new Set(current[t].map(r=>rowId(t,r)));for(let [id] of before){if(after.has(id))continue;let field=t==='shopping_checks'?'item_key':'id';let {error}=await sb.from(t).delete().eq('user_id',cloudUser.id).eq(field,id);if(error)throw Error(t+': '+error.message)}}
+ for(let t of ['planned_meals','shopping_items','shopping_checks','recipes']){let before=new Map((cloudBase[t]||[]).map(r=>[rowId(t,r),r])),after=new Set(current[t].map(r=>rowId(t,r)));for(let [id] of before){if(after.has(id))continue;let field=t==='shopping_checks'?'item_key':'id';let {error}=await sb.from(t).delete().eq('user_id',cloudUser.id).eq(field,id);if(error)throw Error(t+': '+error.message)}}
  cloudBase=await fetchCloud();cloudStatus('☁️ Synchronisiert');
  }catch(e){cloudPending=false;cloudStatus('⚠️ Speichern fehlgeschlagen');alert('Cloud-Speicherung fehlgeschlagen: '+e.message+'\nBitte Seite nicht neu laden, sondern Daten sichern und Verbindung prüfen.');break}}
  cloudBusy=false;if(cloudPending)void cloudFlush();else if(cloudRemoteTimer){clearTimeout(cloudRemoteTimer);cloudRemoteTimer=null;cloudScheduleRefresh()}}
@@ -342,104 +232,16 @@ function addCuratedRecipes(){
 }
 
 
-const unsyncedTaskBackup=Array.isArray(state.tasks)?JSON.parse(JSON.stringify(state.tasks)):[];
-let taskBoard='Alle',taskEditing=null,taskDragId=null,taskPointer=null;
-const taskExpanded=new Set();
+let taskBoard='Alle',taskEditing=null;
 const taskStatuses=[['todo','📥 Offen'],['doing','⚙️ In Arbeit'],['done','✅ Erledigt']];
-const fixedTaskBoards=['Privat','Arbeit','Projekte'];
-function taskBoards(){return [...new Set([...fixedTaskBoards,...(state.tasks||[]).map(t=>t.board||'Privat')])]}
-function taskForm(id=null){
- taskEditing=id;
- let t=(state.tasks||[]).find(x=>x.id===id)||{title:'',description:'',board:taskBoard==='Alle'?'Privat':taskBoard,status:'todo',priority:'normal',dueDate:'',checklist:[]};
- document.getElementById('taskEditor').innerHTML=`<div class="panel"><h3>${id?'Aufgabe bearbeiten':'Neue Aufgabe'}</h3>
- <label>Titel<input id="taskTitle" maxlength="160" value="${esc(t.title)}" placeholder="Was steht an?"></label>
- <label>Beschreibung<textarea id="taskDescription">${esc(t.description||'')}</textarea></label>
- <div class="task-fields"><label>Bereich<select id="taskBoard">${taskBoards().map(b=>`<option value="${esc(b)}" ${t.board===b?'selected':''}>${esc(b)}</option>`).join('')}</select></label>
- <label>Fällig am<input type="date" id="taskDue" value="${esc(t.dueDate||'')}"></label>
- <label>Priorität<select id="taskPriority">${[['low','Niedrig'],['normal','Normal'],['high','Hoch']].map(([k,v])=>`<option value="${k}" ${t.priority===k?'selected':''}>${v}</option>`).join('')}</select></label>
- <label>Status<select id="taskStatus">${taskStatuses.map(([k,v])=>`<option value="${k}" ${t.status===k?'selected':''}>${v}</option>`).join('')}</select></label></div>
- <label>Checkliste (ein Eintrag pro Zeile)<textarea id="taskChecklist">${esc((t.checklist||[]).map(x=>x.text).join('\n'))}</textarea></label>
- <div class="actions"><button class="primary" onclick="saveTask()">Speichern</button><button onclick="taskEditing=null;renderTasks()">Abbrechen</button></div></div>`;
- document.getElementById('taskEditor').scrollIntoView({block:'nearest',behavior:'smooth'});
-}
-function saveTask(){
- let title=document.getElementById('taskTitle').value.trim();if(!title)return alert('Bitte einen Titel eingeben.');
- let old=(state.tasks||[]).find(x=>x.id===taskEditing),lines=document.getElementById('taskChecklist').value.split('\n').map(x=>x.trim()).filter(Boolean);
- let checklist=lines.map((text,i)=>({id:old?.checklist?.[i]?.text===text?old.checklist[i].id:crypto.randomUUID(),text,done:old?.checklist?.[i]?.text===text?!!old.checklist[i].done:false}));
- let status=document.getElementById('taskStatus').value;
- let order=old?.sortOrder??Math.max(0,...(state.tasks||[]).filter(t=>t.status===status).map(t=>Number(t.sortOrder)||0))+1;
- let t={id:old?.id||crypto.randomUUID(),title,description:document.getElementById('taskDescription').value,board:document.getElementById('taskBoard').value,dueDate:document.getElementById('taskDue').value||null,priority:document.getElementById('taskPriority').value,status,sortOrder:order,checklist};
- state.tasks=state.tasks||[];if(old)state.tasks=state.tasks.map(x=>x.id===old.id?t:x);else state.tasks.push(t);
- save();taskEditing=null;taskExpanded.add(t.id);renderTasks();
-}
-function taskSorted(items){return [...items].sort((a,b)=>(Number(a.sortOrder)||0)-(Number(b.sortOrder)||0)||a.title.localeCompare(b.title,'de'))}
-function taskMove(id,status){let t=(state.tasks||[]).find(x=>x.id===id);if(!t)return;taskReorder(id,status,null)}
-function taskReorder(id,status,beforeId){
- const t=(state.tasks||[]).find(x=>x.id===id);if(!t||!taskStatuses.some(([k])=>k===status)||id===beforeId)return;
- const list=taskSorted(state.tasks.filter(x=>x.status===status&&x.id!==id));
- let at=beforeId?list.findIndex(x=>x.id===beforeId):-1;
- if(at<0)at=list.length;
- list.splice(at,0,t);t.status=status;
- list.forEach((x,i)=>x.sortOrder=i+1);
- save();renderTasks();
-}
-function taskDelete(id){if(!confirm('Aufgabe wirklich löschen?'))return;state.tasks=state.tasks.filter(x=>x.id!==id);taskExpanded.delete(id);save();renderTasks()}
+function taskBoards(){return [...new Set(['Privat','Arbeit','Projekte',...(state.tasks||[]).map(t=>t.board||'Privat')])]}
+function taskForm(id=null){taskEditing=id;let t=(state.tasks||[]).find(x=>x.id===id)||{title:'',description:'',board:taskBoard==='Alle'?'Privat':taskBoard,status:'todo',priority:'normal',dueDate:'',checklist:[]};document.getElementById('taskEditor').innerHTML=`<div class="panel"><h3>${id?'Aufgabe bearbeiten':'Neue Aufgabe'}</h3><label>Titel<input id="taskTitle" maxlength="160" value="${esc(t.title)}" placeholder="Was steht an?"></label><label>Beschreibung<textarea id="taskDescription">${esc(t.description||'')}</textarea></label><div class="task-fields"><label>Liste / Projekt<input id="taskBoard" value="${esc(t.board)}" list="boardNames"></label><datalist id="boardNames">${taskBoards().map(b=>`<option value="${esc(b)}">`).join('')}</datalist><label>Fällig am<input type="date" id="taskDue" value="${esc(t.dueDate||'')}"></label><label>Priorität<select id="taskPriority">${[['low','Niedrig'],['normal','Normal'],['high','Hoch']].map(([k,v])=>`<option value="${k}" ${t.priority===k?'selected':''}>${v}</option>`).join('')}</select></label><label>Status<select id="taskStatus">${taskStatuses.map(([k,v])=>`<option value="${k}" ${t.status===k?'selected':''}>${v}</option>`).join('')}</select></label></div><label>Checkliste (ein Eintrag pro Zeile)<textarea id="taskChecklist">${esc((t.checklist||[]).map(x=>x.text).join('\n'))}</textarea></label><div class="actions"><button class="primary" onclick="saveTask()">Speichern</button><button onclick="document.getElementById('taskEditor').innerHTML='';taskEditing=null">Abbrechen</button></div></div>`;document.getElementById('taskEditor').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function saveTask(){let title=document.getElementById('taskTitle').value.trim();if(!title)return alert('Bitte einen Titel eingeben.');let old=(state.tasks||[]).find(x=>x.id===taskEditing),lines=document.getElementById('taskChecklist').value.split('\n').map(x=>x.trim()).filter(Boolean);let checklist=lines.map((text,i)=>({id:old?.checklist?.[i]?.text===text?old.checklist[i].id:crypto.randomUUID(),text,done:old?.checklist?.[i]?.text===text?!!old.checklist[i].done:false}));let t={id:old?.id||crypto.randomUUID(),title,description:document.getElementById('taskDescription').value,board:document.getElementById('taskBoard').value.trim()||'Privat',dueDate:document.getElementById('taskDue').value||null,priority:document.getElementById('taskPriority').value,status:document.getElementById('taskStatus').value,checklist};state.tasks=state.tasks||[];if(old)state.tasks=state.tasks.map(x=>x.id===old.id?t:x);else state.tasks.push(t);save();taskEditing=null;renderTasks()}
+function taskMove(id,status){let t=state.tasks.find(x=>x.id===id);if(!t)return;t.status=status;save();renderTasks()}
+function taskDelete(id){if(!confirm('Aufgabe wirklich löschen?'))return;state.tasks=state.tasks.filter(x=>x.id!==id);save();renderTasks()}
 function taskCheck(id,idx){let t=state.tasks.find(x=>x.id===id);if(!t||!t.checklist[idx])return;t.checklist[idx].done=!t.checklist[idx].done;save();renderTasks()}
-function taskFilter(board){taskBoard=board;taskEditing=null;renderTasks()}
-function taskToggle(id){if(taskExpanded.has(id))taskExpanded.delete(id);else taskExpanded.add(id);renderTasks()}
-// Native drag/drop for mouse and pointer-based drag for touch screens.
-function taskDragStart(event,id){taskDragId=id;event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',id)}
-function taskDragOver(event){event.preventDefault();event.dataTransfer.dropEffect='move'}
-function taskDrop(event,status,beforeId=null){event.preventDefault();event.stopPropagation();const id=taskDragId||event.dataTransfer.getData('text/plain');taskDragId=null;if(id)taskReorder(id,status,beforeId)}
-function taskPointerStart(event,id){event.preventDefault();taskPointer={id,pointerId:event.pointerId};event.currentTarget.setPointerCapture(event.pointerId);event.currentTarget.closest('.task-card')?.classList.add('task-dragging')}
-function taskPointerEnd(event){if(!taskPointer||taskPointer.pointerId!==event.pointerId)return;const id=taskPointer.id;taskPointer=null;document.querySelectorAll('.task-dragging').forEach(e=>e.classList.remove('task-dragging'));const target=document.elementFromPoint(event.clientX,event.clientY);const card=target?.closest('.task-card');const col=target?.closest('.task-column');if(!col)return;taskReorder(id,col.dataset.status,card?.dataset.taskId===id?null:card?.dataset.taskId||null)}
-function importLocalTasks(){if(!cloudReady)return alert('Cloud noch nicht bereit.');const existing=new Set((state.tasks||[]).map(t=>t.id));const incoming=unsyncedTaskBackup.filter(t=>!existing.has(t.id));if(!incoming.length)return alert('Keine zusätzlichen lokalen Aufgaben vorhanden.');if(!confirm(incoming.length+' lokal gespeicherte Aufgaben in dein Cloud-Konto übernehmen?'))return;state.tasks=[...(state.tasks||[]),...incoming];save();renderTasks()}
-function renderTasks(){
- let tasks=state.tasks||[],filtered=tasks.filter(t=>taskBoard==='Alle'||t.board===taskBoard);
- let el=document.getElementById('tasks');
- el.innerHTML=`<div class="panel"><div class="row between"><div><h2>✅ Aufgabenmanager</h2><p class="muted small">Karten per Griff ziehen und in eine andere Spalte oder Position ablegen. Antippen öffnet Details.</p></div><button class="primary" onclick="taskForm()">+ Aufgabe</button></div><div class="row task-board-filter">${['Alle',...taskBoards()].map(b=>`<button class="${taskBoard===b?'active':''}" onclick="taskFilter(decodeURIComponent('${encodeURIComponent(b)}'))">${esc(b)}</button>`).join('')}</div></div>${unsyncedTaskBackup.some(t=>!(state.tasks||[]).some(x=>x.id===t.id))?`<div class="notice"><strong>Lokale Aufgaben gefunden</strong><p>Diese Aufgaben wurden in einer früheren Version möglicherweise nicht synchronisiert.</p><button onclick="importLocalTasks()">Lokale Aufgaben in Cloud übernehmen</button></div>`:''}<div id="taskEditor"></div><div class="task-kanban">${taskStatuses.map(([status,label])=>`<div class="task-column" data-status="${status}" ondragover="taskDragOver(event)" ondrop="taskDrop(event,'${status}')"><h3>${label} <span class="pill">${filtered.filter(t=>t.status===status).length}</span></h3>${taskSorted(filtered.filter(t=>t.status===status)).map(t=>{
- const open=taskExpanded.has(t.id),done=(t.checklist||[]).filter(x=>x.done).length;
- return `<article class="task-card" data-task-id="${esc(t.id)}" draggable="false" ondragover="taskDragOver(event)" ondrop="taskDrop(event,'${status}','${t.id}')">
- <div class="task-card-head"><button class="task-grip" aria-label="Karte verschieben" title="Ziehen zum Verschieben" onpointerdown="taskPointerStart(event,'${t.id}')" onpointerup="taskPointerEnd(event)">⠿</button><button class="task-title" aria-expanded="${open}" onclick="taskToggle('${t.id}')"><strong>${esc(t.title)}</strong><span>${open?'▴':'▾'}</span></button></div>
- <div class="row"><span class="pill">${esc(t.board||'Privat')}</span><span class="pill ${t.priority==='high'?'task-high':''}">${t.priority==='high'?'🔴 Hoch':t.priority==='low'?'Niedrig':'Normal'}</span>${t.dueDate?`<span class="small muted">📅 ${esc(t.dueDate)}</span>`:''}${t.checklist?.length?`<span class="small muted">☑ ${done}/${t.checklist.length}</span>`:''}</div>
- ${open?`<div class="task-details">${t.description?`<p>${esc(t.description)}</p>`:''}${t.checklist?.length?`<div>${t.checklist.map((x,i)=>`<label class="task-check"><input type="checkbox" ${x.done?'checked':''} onchange="taskCheck('${t.id}',${i})"> ${esc(x.text)}</label>`).join('')}</div>`:''}<div class="actions"><select aria-label="Status ändern" onchange="taskMove('${t.id}',this.value)">${taskStatuses.map(([k,v])=>`<option value="${k}" ${k===t.status?'selected':''}>${v}</option>`).join('')}</select><button onclick="taskForm('${t.id}')">Bearbeiten</button><button class="danger" onclick="taskDelete('${t.id}')">Löschen</button></div></div>`:''}</article>`}).join('')||'<p class="small muted">Keine Aufgaben. Hier kannst du Karten ablegen.</p>'}</div>`).join('')}</div>`;
-}
-
-
-// Unified calendar: appointments, task deadlines, planned food, birthdays, holidays, school breaks.
-const federalStates={'BW':'Baden-Württemberg','BY':'Bayern','BE':'Berlin','BB':'Brandenburg','HB':'Bremen','HH':'Hamburg','HE':'Hessen','MV':'Mecklenburg-Vorpommern','NI':'Niedersachsen','NW':'Nordrhein-Westfalen','RP':'Rheinland-Pfalz','SL':'Saarland','SN':'Sachsen','ST':'Sachsen-Anhalt','SH':'Schleswig-Holstein','TH':'Thüringen'};
-let calView='month',calCursor=new Date(),calEditing=null,calHolidayCache={},calLoading=false;
-function calISO(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function calDate(s){return new Date(s+'T12:00:00')}
-function calMove(n){let d=new Date(calCursor);if(calView==='day')d.setDate(d.getDate()+n);else if(calView==='week')d.setDate(d.getDate()+7*n);else if(calView==='month')d.setMonth(d.getMonth()+n);else d.setFullYear(d.getFullYear()+n);calCursor=d;renderCalendar()}
-function calWeekStart(d){let a=new Date(d);a.setDate(a.getDate()-(a.getDay()+6)%7);return a}
-function calDateList(){let d=new Date(calCursor);if(calView==='day')return [d];if(calView==='week')return Array.from({length:7},(_,i)=>{let x=calWeekStart(d);x.setDate(x.getDate()+i);return x});if(calView==='year')return Array.from({length:12},(_,i)=>new Date(d.getFullYear(),i,1));let first=new Date(d.getFullYear(),d.getMonth(),1),start=calWeekStart(first),last=new Date(d.getFullYear(),d.getMonth()+1,0);let len=Math.ceil(((Math.round((Date.UTC(last.getFullYear(),last.getMonth(),last.getDate())-Date.UTC(start.getFullYear(),start.getMonth(),start.getDate()))/86400000))+1)/7)*7;return Array.from({length:len},(_,i)=>{let x=new Date(start);x.setDate(x.getDate()+i);return x})}
-function calHolidayName(names){return names?.find(x=>x.language==='DE')?.text||names?.[0]?.text||'Feiertag'}
-async function calFetchHolidays(){let year=calCursor.getFullYear(),stateCode=state.calendarState||'NW',key=stateCode+year;if(calHolidayCache[key]||calLoading)return;calLoading=true;
- try{let urls=['PublicHolidays','SchoolHolidays'].map(t=>`https://openholidaysapi.org/${t}?countryIsoCode=DE&subdivisionCode=DE-${stateCode}&validFrom=${year}-01-01&validTo=${year}-12-31&languageIsoCode=DE`);let results=await Promise.all(urls.map(u=>fetch(u).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})));calHolidayCache[key]={public:results[0],school:results[1],error:null}}
- catch(e){calHolidayCache[key]={public:[],school:[],error:'Feiertage/Ferien konnten nicht geladen werden. Internetverbindung oder Datenquelle prüfen.'}}finally{calLoading=false;if(currentModule==='calendar')renderCalendar()}}
-function calEventsFor(date){let iso=calISO(date),list=[];
- for(let e of state.calendarEvents||[]){let start=e.startAt?.slice(0,10),end=e.endAt?.slice(0,10);if(start<=iso&&end>=iso)list.push({type:'event',label:e.title,time:e.allDay?'Ganztägig':e.startAt.slice(11,16),id:e.id})}
- for(let t of state.tasks||[])if(t.dueDate===iso)list.push({type:'task',label:t.title,time:'Deadline',id:t.id});
- for(let p of [...(state.calendar||[]),...(state.planned||[])]){if((p.planDate||p.dinnerDate)===iso){let r=state.recipes.find(x=>x.id===p.recipeId);if(r)list.push({type:'meal',label:r.name,time:'Essen',id:p.id})}}
- for(let b of state.birthdays||[])if(b.birthDate?.slice(5)===iso.slice(5))list.push({type:'birthday',label:b.name,time:'Geburtstag',id:b.id});
- let holidays=calHolidayCache[(state.calendarState||'NW')+date.getFullYear()];for(let h of holidays?.public||[])if(h.startDate<=iso&&h.endDate>=iso)list.push({type:'holiday',label:calHolidayName(h.name),time:'Feiertag'});for(let h of holidays?.school||[])if(h.startDate<=iso&&h.endDate>=iso)list.push({type:'school',label:calHolidayName(h.name),time:'Ferien'});
- return list.sort((a,b)=>a.time.localeCompare(b.time))}
-function calItem(x){let icons={event:'📌',task:'✅',meal:'🍳',birthday:'🎂',holiday:'🎌',school:'🏫'};return `<div class="cal-item cal-${x.type}" title="${esc(x.time)}"><span>${icons[x.type]}</span> ${esc(x.time)} · ${esc(x.label)}</div>`}
-function calSelectDay(iso){calCursor=calDate(iso);calView='day';renderCalendar()}
-function calForm(id=null,kind='event'){
- calEditing=id;let e=kind==='birthday'?(state.birthdays||[]).find(x=>x.id===id):(state.calendarEvents||[]).find(x=>x.id===id);
- const day=calISO(calCursor),start=e?.startAt||day+'T18:00',end=e?.endAt||day+'T19:00';
- document.getElementById('calEditor').innerHTML=kind==='birthday'?`<div class="panel"><h3>🎂 Geburtstag ${id?'bearbeiten':'hinzufügen'}</h3><label>Name<input id="calBirthdayName" value="${esc(e?.name||'')}"></label><label>Geburtsdatum<input id="calBirthdayDate" type="date" value="${esc(e?.birthDate||'')}"></label><div class="actions"><button class="primary" onclick="calSaveBirthday()">Speichern</button>${id?`<button class="danger" onclick="calDelete('${id}','birthday')">Löschen</button>`:''}<button onclick="renderCalendar()">Abbrechen</button></div></div>`:
- `<div class="panel"><h3>📌 Termin ${id?'bearbeiten':'hinzufügen'}</h3><label>Titel<input id="calTitle" value="${esc(e?.title||'')}"></label><div class="task-fields"><label>Beginn<input type="datetime-local" id="calStart" value="${esc(start.slice(0,16))}"></label><label>Ende<input type="datetime-local" id="calEnd" value="${esc(end.slice(0,16))}"></label></div><label><input type="checkbox" id="calAllDay" ${e?.allDay?'checked':''}> Ganztägig</label><label>Notizen<textarea id="calDescription">${esc(e?.description||'')}</textarea></label><div class="actions"><button class="primary" onclick="calSaveEvent()">Speichern</button>${id?`<button class="danger" onclick="calDelete('${id}','event')">Löschen</button>`:''}<button onclick="renderCalendar()">Abbrechen</button></div></div>`;
- document.getElementById('calEditor').scrollIntoView({block:'nearest',behavior:'smooth'})}
-function calSaveEvent(){let title=document.getElementById('calTitle').value.trim(),start=document.getElementById('calStart').value,end=document.getElementById('calEnd').value;if(!title||!start||!end||end<start)return alert('Titel und gültigen Zeitraum angeben.');let e={id:calEditing||crypto.randomUUID(),title,startAt:start,endAt:end,description:document.getElementById('calDescription').value,allDay:document.getElementById('calAllDay').checked};state.calendarEvents=state.calendarEvents||[];state.calendarEvents=state.calendarEvents.filter(x=>x.id!==e.id);state.calendarEvents.push(e);save();renderCalendar()}
-function calSaveBirthday(){let name=document.getElementById('calBirthdayName').value.trim(),birthDate=document.getElementById('calBirthdayDate').value;if(!name||!birthDate)return alert('Name und Geburtsdatum angeben.');let e={id:calEditing||crypto.randomUUID(),name,birthDate};state.birthdays=(state.birthdays||[]).filter(x=>x.id!==e.id);state.birthdays.push(e);save();renderCalendar()}
-function calDelete(id,kind){if(!confirm('Eintrag löschen?'))return;if(kind==='birthday')state.birthdays=state.birthdays.filter(x=>x.id!==id);else state.calendarEvents=state.calendarEvents.filter(x=>x.id!==id);save();renderCalendar()}
-function calStateChange(v){state.calendarState=v;save();renderCalendar()}
-function renderCalendar(){let el=document.getElementById('calendar');if(!el)return;let dates=calDateList(),stateCode=state.calendarState||'NW',cache=calHolidayCache[stateCode+calCursor.getFullYear()];if(!cache&&!calLoading)void calFetchHolidays();let title=calView==='year'?String(calCursor.getFullYear()):calView==='month'?calCursor.toLocaleDateString('de-DE',{month:'long',year:'numeric'}):calView==='week'?`${dates[0].toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})} – ${dates[6].toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})}`:calCursor.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- el.innerHTML=`<div class="panel"><div class="row between"><div><h2>📅 Kalender</h2><p class="muted small">Termine, Aufgaben, Essensplanung und Geburtstage an einem Ort.</p></div><button onclick="calCursor=new Date();renderCalendar()">Heute</button></div><div class="row cal-toolbar"><div class="row">${[['day','Tag'],['week','Woche'],['month','Monat'],['year','Jahr']].map(([k,v])=>`<button class="${calView===k?'active':''}" onclick="calView='${k}';renderCalendar()">${v}</button>`).join('')}</div><label>Bundesland<select onchange="calStateChange(this.value)">${Object.entries(federalStates).map(([k,v])=>`<option value="${k}" ${stateCode===k?'selected':''}>${v}</option>`).join('')}</select></label></div><div class="row between"><button onclick="calMove(-1)">←</button><h3>${esc(title)}</h3><button onclick="calMove(1)">→</button></div><div class="actions"><button class="primary" onclick="calForm(null,'event')">+ Termin</button><button onclick="calForm(null,'birthday')">+ Geburtstag</button></div>${cache?.error?`<p class="warning">${esc(cache.error)}</p>`:''}</div><div id="calEditor"></div>${calView==='year'?`<div class="cal-year">${dates.map(d=>`<button class="cal-year-month" onclick="calCursor=new Date(${d.getFullYear()},${d.getMonth()},1);calView='month';renderCalendar()"><strong>${d.toLocaleDateString('de-DE',{month:'long'})}</strong><span>${(state.calendarEvents||[]).filter(e=>e.startAt?.startsWith(calISO(d).slice(0,7))).length} Termine</span></button>`).join('')}</div>`:calView==='month'?`<div class="cal-month">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<strong>${x}</strong>`).join('')}${dates.map(d=>`<button class="cal-month-day ${d.getMonth()!==calCursor.getMonth()?'outside':''}" onclick="calSelectDay('${calISO(d)}')"><b>${d.getDate()}</b>${calEventsFor(d).slice(0,3).map(x=>`<span class="cal-dot cal-${x.type}">${esc(x.label)}</span>`).join('')}${calEventsFor(d).length>3?'<small>Weitere …</small>':''}</button>`).join('')}</div>`:`<div class="cal-agenda ${calView==='week'?'cal-week':''}">${dates.map(d=>`<section class="cal-agenda-day"><h3>${d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'short'})}</h3>${calEventsFor(d).map(calItem).join('')||'<p class="muted small">Keine Einträge.</p>'}</section>`).join('')}</div>`}<div class="panel"><h3>🎂 Geburtstage verwalten</h3>${(state.birthdays||[]).map(b=>`<div class="row between"><span>${esc(b.name)} · ${esc(b.birthDate)}</span><button onclick="calForm('${b.id}','birthday')">Bearbeiten</button></div>`).join('')||'<p class="muted small">Noch keine Geburtstage gespeichert.</p>'}</div>`;
-}
+function taskFilter(board){taskBoard=board;renderTasks()}
+function renderTasks(){let tasks=state.tasks||[],filtered=tasks.filter(t=>taskBoard==='Alle'||t.board===taskBoard);let el=document.getElementById('tasks');el.innerHTML=`<div class="panel"><div class="row between"><div><h2>✅ Aufgabenmanager</h2><p class="muted small">Kanban-Board mit Listen, Prioritäten, Fälligkeit und Checklisten. Cloud-synchronisiert.</p></div><button class="primary" onclick="taskForm()">+ Aufgabe</button></div><div class="row task-board-filter">${['Alle',...taskBoards()].map(b=>`<button class="${taskBoard===b?'active':''}" onclick="taskFilter(decodeURIComponent('${encodeURIComponent(b)}'))">${esc(b)}</button>`).join('')}</div></div><div id="taskEditor"></div><div class="task-kanban">${taskStatuses.map(([status,label])=>`<div class="task-column"><h3>${label} <span class="pill">${filtered.filter(t=>t.status===status).length}</span></h3>${filtered.filter(t=>t.status===status).sort((a,b)=>(a.dueDate||'9999').localeCompare(b.dueDate||'9999')).map(t=>`<article class="task-card"><div class="row between"><strong>${esc(t.title)}</strong><span class="pill ${t.priority==='high'?'task-high':''}">${t.priority==='high'?'🔴 Hoch':t.priority==='low'?'Niedrig':'Normal'}</span></div><p class="small muted">${esc(t.board)}${t.dueDate?' · 📅 '+esc(t.dueDate):''}</p>${t.description?`<p>${esc(t.description)}</p>`:''}${t.checklist?.length?`<div>${t.checklist.map((x,i)=>`<label class="task-check"><input type="checkbox" ${x.done?'checked':''} onchange="taskCheck('${t.id}',${i})"> ${esc(x.text)}</label>`).join('')}</div>`:''}<div class="actions"><select aria-label="Status ändern" onchange="taskMove('${t.id}',this.value)">${taskStatuses.map(([k,v])=>`<option value="${k}" ${k===t.status?'selected':''}>${v}</option>`).join('')}</select><button onclick="taskForm('${t.id}')">Bearbeiten</button><button class="danger" onclick="taskDelete('${t.id}')">Löschen</button></div></article>`).join('')||'<p class="small muted">Keine Aufgaben.</p>'}</div>`).join('')}</div>`}
 
 render();
 cloudBoot();
